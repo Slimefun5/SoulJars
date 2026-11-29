@@ -16,8 +16,8 @@ import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
 
 import io.github.thebusybiscuit.slimefun5.api.items.SlimefunItem;
-import io.github.thebusybiscuit.slimefun5.libraries.dough.items.ItemUtils;
 import io.github.thebusybiscuit.slimefun5.libraries.keys.NamespacedKey;
+import io.github.thebusybiscuit.slimefun5.utils.compatibility.InventoryCompat;
 import io.github.thebusybiscuit.slimefun5.utils.compatibility.PdcCompat;
 
 public class JarsListener implements Listener {
@@ -117,7 +117,7 @@ public class JarsListener implements Listener {
                 continue;
             }
 
-            ItemUtils.consumeItem(stack, false);
+            InventoryCompat.consumeSlot(killer.getInventory(), slot, 1, false);
 
             ItemStack newJar = jar.getItem().clone();
             ItemMeta im = newJar.getItemMeta();
