@@ -58,7 +58,7 @@ public class SoulJars extends JavaPlugin implements Listener, SlimefunAddon {
         itemGroup = new ItemGroup(new NamespacedKey(this, "soul_jars"), CustomItemStack.create(emptyJar.item(), "&bSoul Jars", "", "&a> Click to open"));
         itemGroup.setTheme("magic"); // soul/altar magic -> Magic theme in the themed guide
 
-        recipeType = new RecipeType(new NamespacedKey(this, "mob_killing"), CustomItemStack.create(Material.DIAMOND_SWORD, "&cKill the specified Mob", "&cwhile having an empty Soul Jar", "&cin your Inventory"));
+        recipeType = new RecipeType(new NamespacedKey(this, "mob_killing"), CustomItemStack.create(Material.DIAMOND_SWORD, "&cKill the specified Mob", "&cwhile having an empty Soul Jar", "&cin your Inventory")).markObtainedInWorld();
 
         SlimefunItem emptyJarItem = new SlimefunItem(itemGroup, emptyJar, RecipeType.ANCIENT_ALTAR, new ItemStack[] {
                 SlimefunItems.EARTH_RUNE.asOne(), MaterialCompat.stack(XMaterial.SOUL_SAND), SlimefunItems.WATER_RUNE.asOne(),
