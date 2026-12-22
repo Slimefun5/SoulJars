@@ -43,6 +43,11 @@ public class SoulJars extends JavaPlugin implements Listener, SlimefunAddon {
 
     @Override
     public void onEnable() {
+        if (!RequiredSlimefun.isPresent()) {
+            RequiredSlimefun.disable(this);
+            return;
+        }
+
         cfg = new Config(this);
 
         // Display templates live in config.yml (admin-editable / translatable) rather than hardcoded here.
